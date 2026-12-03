@@ -1,4 +1,4 @@
-const CACHE = "mytugas-v6";
+const CACHE = "mytugas-v7";
 const FILES = ["./", "index.html", "login.html", "auth.js", "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "icon.svg"];
 
 self.addEventListener("install", e => {

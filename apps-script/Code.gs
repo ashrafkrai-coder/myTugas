@@ -18,6 +18,7 @@
  *   data     {session}      -> semua data aplikasi
  *   laporan  {session, tarikh, kod, kehadiran, kebersihan, disiplin, keselamatan, pematuhan,
  *             masalah, tindakan, susulan, catatan}
+ *   dashboard {session, hari} -> laporan dari tab "Laporan" untuk N hari lepas (lalai 30, maks 365)
  *
  * Akaun disimpan dalam tab "Akaun". Untuk menyekat guru, tukar Status kepada "Tidak Aktif".
  * Untuk set semula kata laluan, padam baris akaun guru itu dan minta guru mendaftar semula.
@@ -67,6 +68,10 @@ function doPost(e) {
       case 'laporan': {
         const me = requireSession_(body);
         return json_(withLock_(() => addLaporan_(body, me)));
+      }
+      case 'dashboard': {
+        requireSession_(body);
+        return json_({ ok: true, laporan: readLaporan_(body.hari) });
       }
       default:
         return json_({ ok: false, error: 'Tindakan tidak dikenali.' });
@@ -171,6 +176,36 @@ function addLaporan_(b, me) {
     safe_(b.catatan)
   ]);
   return { ok: true };
+}
+
+// Baca tab Laporan mengikut kedudukan lajur (sama susunan seperti addLaporan_)
+function readLaporan_(hari) {
+  const n = Math.min(Math.max(Number(hari) || 30, 1), 365);
+  const from = new Date();
+  from.setHours(0, 0, 0, 0);
+  from.setDate(from.getDate() - (n - 1));
+  const sh = ss().getSheetByName('Laporan');
+  if (!sh) throw new Error('Tab "Laporan" tidak dijumpai dalam Google Sheet');
+  const fmt = (d, p) => d instanceof Date ? Utilities.formatDate(d, TZ, p) : str_(d);
+  return sh.getDataRange().getValues().slice(1)
+    .filter(r => r[1] instanceof Date && r[1] >= from)
+    .map(r => ({
+      masa: fmt(r[0], "yyyy-MM-dd'T'HH:mm:ssXXX"),
+      tarikh: fmt(r[1], 'yyyy-MM-dd'),
+      hari: str_(r[2]),
+      guru: str_(r[3]),
+      kod: str_(r[4]),
+      kehadiran: str_(r[5]),
+      kebersihan: str_(r[6]),
+      disiplin: str_(r[7]),
+      keselamatan: str_(r[8]),
+      pematuhan: str_(r[9]),
+      masalah: str_(r[10]),
+      tindakan: str_(r[11]),
+      susulan: str_(r[12]),
+      catatan: str_(r[13])
+    }))
+    .sort((a, b) => (b.tarikh + b.masa).localeCompare(a.tarikh + a.masa));
 }
 
 /* ---------- Akaun ---------- */

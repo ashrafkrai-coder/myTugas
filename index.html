@@ -93,7 +93,41 @@ nav button.on::before{content:"";position:absolute;top:-7px;width:26px;height:2p
 .logout:hover{color:var(--ink);border-color:var(--mute)}
 .req{color:#b4474a}
 input[readonly]{background:color-mix(in srgb,var(--bg) 70%,var(--card));color:var(--mute)}
-@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:14px}
+.filters select{padding:11px 12px;font-size:.86rem}
+.iconbtn{display:grid;place-items:center;width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn:disabled{opacity:.5;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;border-top:3px solid var(--t,var(--brand2))}
+.stat b{display:block;font-size:1.55rem;font-weight:760;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat small{display:block;color:var(--mute);font-size:.72rem;line-height:1.35;margin-top:2px}
+.cover{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.cover:last-child{border:0}
+.cover .dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--c)}
+.cover .st{margin-left:auto;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,#2f7d5b 14%,var(--card));color:#2f7d5b}
+.st.no{background:color-mix(in srgb,#b4474a 12%,var(--card));color:#b4474a}
+.cat{margin-bottom:15px}.cat:last-child{margin-bottom:0}
+.cat-h{display:flex;justify-content:space-between;font-size:.8rem;font-weight:650;margin-bottom:6px}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:.72rem;color:var(--mute)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.tone-g{background:#2f7d5b}.tone-m{background:#caa968}.tone-b{background:#b4474a}.tone-n{background:#9aa5b4}
+details.rep{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:13px;margin-top:10px;background:color-mix(in srgb,var(--bg) 72%,var(--card))}
+details.rep summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary b{display:block;font-size:.88rem;font-weight:680}
+details.rep summary small{display:block;color:var(--mute);font-size:.74rem;margin-top:2px}
+.flags{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.flag{font-size:.6rem;font-weight:750;letter-spacing:.04em;padding:3px 7px;border-radius:99px;background:color-mix(in srgb,#b4474a 13%,var(--card));color:#b4474a;white-space:nowrap}
+.flag.s{background:color-mix(in srgb,var(--accent) 22%,var(--card));color:var(--ink)}
+.rep dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:2px 14px 14px;font-size:.8rem;line-height:1.45}
+.rep dt{color:var(--mute);font-weight:600}
+.rep dd{white-space:pre-wrap;word-break:break-word}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.row2{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr 44px}nav button{font-size:.62rem}}
 @media(min-width:700px){main{padding-top:28px}.view#v-home.on{display:grid;grid-template-columns:1.1fr .9fr;align-items:start;gap:16px}.view#v-home>.card{margin-bottom:0}.card{padding:24px}}
 @media(max-width:420px){header{padding-left:17px;padding-right:17px}main{padding:16px 13px 24px}.card{padding:17px;border-radius:17px}.today{font-size:1.25rem}.duty{gap:11px;padding:12px}.duty .ic{flex-basis:38px;width:38px;height:38px}.duty .who{font-size:.79rem}}
 </style>
@@ -108,6 +142,8 @@ input[readonly]{background:color-mix(in srgb,var(--bg) 70%,var(--card));color:va
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-13 4h.01M12 15h.01M16 15h.01"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5m5 5V8m5 9v-8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
 </svg>
 <header>
@@ -137,6 +173,25 @@ input[readonly]{background:color-mix(in srgb,var(--bg) 70%,var(--card));color:va
   <section class="view" id="v-jadual">
     <div class="days" id="dayTabs"></div>
     <div class="card"><div id="dayList"></div></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-dash">
+    <div class="filters">
+      <select id="dbTempoh" aria-label="Tempoh">
+        <option value="1">Hari ini</option>
+        <option value="7" selected>7 hari lepas</option>
+        <option value="30">30 hari lepas</option>
+        <option value="90">90 hari lepas</option>
+      </select>
+      <select id="dbLokasi" aria-label="Lokasi"></select>
+      <button class="iconbtn" id="dbMuat" type="button" aria-label="Muat semula"><svg aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+    </div>
+    <div class="stats" id="dbStats"></div>
+    <div class="card"><h2>Status laporan hari ini</h2><div id="dbCover"></div></div>
+    <div class="card"><h2>Ringkasan keadaan</h2><div id="dbRingkas"></div></div>
+    <div class="card"><h2>Laporan terkini</h2><div id="dbList"></div></div>
+    <p class="sync" id="dbSync"></p>
   </section>
 
   <!-- TUGAS SAYA -->
@@ -205,6 +260,7 @@ input[readonly]{background:color-mix(in srgb,var(--bg) 70%,var(--card));color:va
 <nav>
   <button data-v="home" class="on"><svg aria-hidden="true"><use href="#i-home"></use></svg>Hari Ini</button>
   <button data-v="jadual"><svg aria-hidden="true"><use href="#i-calendar"></use></svg>Jadual</button>
+  <button data-v="dash"><svg aria-hidden="true"><use href="#i-chart"></use></svg>Dashboard</button>
   <button data-v="saya"><svg aria-hidden="true"><use href="#i-user"></use></svg>Tugas Saya</button>
   <button data-v="info"><svg aria-hidden="true"><use href="#i-info"></use></svg>Info</button>
 </nav>
@@ -373,6 +429,7 @@ function showView(v){
   document.querySelectorAll("nav button").forEach(x=>{const on=x.dataset.v===v; x.classList.toggle("on",on); x.setAttribute("aria-current",on?"page":"false")});
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   scrollTo(0,0);
+  if(v==="dash") bukaDashboard();
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.v)));
 
@@ -404,6 +461,7 @@ $("#formLapor").addEventListener("submit",async e=>{
   try{
     await AUTH.call("laporan", body);
     msg.className="msg ok"; msg.textContent="Laporan berjaya dihantar. Terima kasih.";
+    dbMuatPada = 0; // dashboard dimuat semula bila dibuka
     ["#lpMasalah","#lpTindakan","#lpCatatan"].forEach(s=>$(s).value="");
     document.querySelectorAll("#formLapor select.pilih").forEach(s=>s.value=s.dataset.default||"");
   }catch(err){
@@ -411,6 +469,112 @@ $("#formLapor").addEventListener("submit",async e=>{
     msg.textContent = err.code==="NETWORK" || !navigator.onLine ? "Tiada sambungan internet. Cuba lagi bila dalam talian." : `Gagal menghantar: ${err.message}`;
   }finally{ btn.disabled=false; }
 });
+
+// ---------- Dashboard (tab Laporan) ----------
+// Pilihan setiap soalan dan nada warna: g=baik, m=sederhana, b=perlu perhatian, n=neutral
+const KATEGORI = [
+  {k:"kehadiran", t:"Kehadiran guru", o:[["Hadir","g"],["Diganti","m"],["Tidak Hadir","b"]]},
+  {k:"kebersihan", t:"Kebersihan kawasan", o:[["Bersih","g"],["Memuaskan","m"],["Perlu tindakan","b"]]},
+  {k:"disiplin", t:"Disiplin murid", o:[["Terkawal","g"],["Ada teguran ringan","m"],["Ada kes disiplin untuk tindakan","b"]]},
+  {k:"keselamatan", t:"Keselamatan kawasan", o:[["Selamat","g"],["Perlu pemantauan","m"],["Ada isu keselamatan","b"]]},
+  {k:"pematuhan", t:"Pematuhan peraturan", o:[["Dipatuhi","g"],["Ada pelanggaran","b"],["Tidak berkenaan","n"]]}
+];
+const DB_HARI = 90;  // data diambil sekali untuk 90 hari, ditapis di peranti
+let LAPORAN = null, dbMuatPada = 0, dbSedang = false;
+
+function isoHariLepas(n){ const d=new Date(); d.setDate(d.getDate()-n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function lokasiInfo(kod){ return TUGAS.find(t=>t.kod===kod) || {kod, nama:kod, ic:"building", c:"var(--mute)"}; }
+function isuLaporan(r){
+  const f=[];
+  if(r.kebersihan==="Perlu tindakan") f.push("KEBERSIHAN");
+  if(r.disiplin==="Ada kes disiplin untuk tindakan") f.push("DISIPLIN");
+  if(r.keselamatan==="Ada isu keselamatan") f.push("KESELAMATAN");
+  if(r.pematuhan==="Ada pelanggaran") f.push("PELANGGARAN");
+  if(r.kehadiran==="Tidak Hadir") f.push("TIDAK HADIR");
+  return f;
+}
+
+async function muatDashboard(paksa){
+  if(dbSedang) return;
+  if(!paksa && LAPORAN && Date.now()-dbMuatPada < 120000) return renderDashboard();
+  dbSedang=true; $("#dbMuat").disabled=true; $("#dbSync").textContent="Memuatkan laporan…";
+  try{
+    const j = await AUTH.call("dashboard", {hari:DB_HARI});
+    LAPORAN = Array.isArray(j.laporan) ? j.laporan : [];
+    dbMuatPada = Date.now();
+    $("#dbSync").textContent = `Laporan dikemas kini: ${new Date().toLocaleString("ms-MY")}`;
+  }catch(err){
+    $("#dbSync").textContent = err.code==="NETWORK" || !navigator.onLine ? "Tiada sambungan internet." : `Gagal memuatkan laporan: ${err.message}`;
+  }finally{ dbSedang=false; $("#dbMuat").disabled=false; }
+  renderDashboard();
+}
+
+function bukaDashboard(){
+  const sel=$("#dbLokasi"), pilih=sel.value;
+  sel.innerHTML = `<option value="">Semua lokasi</option>` + TUGAS.map(t=>`<option value="${esc(t.kod)}">${esc(t.nama)}</option>`).join("");
+  sel.value = TUGAS.some(t=>t.kod===pilih) ? pilih : "";
+  muatDashboard(false);
+}
+
+function renderDashboard(){
+  if(!LAPORAN){
+    ["#dbStats","#dbRingkas","#dbList","#dbCover"].forEach(s=>$(s).innerHTML="");
+    $("#dbList").innerHTML = `<div class="empty">Laporan belum dimuatkan.</div>`;
+    return;
+  }
+  const n=+$("#dbTempoh").value, kod=$("#dbLokasi").value, dari=isoHariLepas(n-1);
+  const rows = LAPORAN.filter(r=>r.tarikh>=dari && (!kod || r.kod===kod));
+
+  // Kad statistik
+  const susulan = rows.filter(r=>r.susulan==="Ya").length;
+  const berisu = rows.filter(r=>isuLaporan(r).length).length;
+  const guru = new Set(rows.map(r=>r.guru)).size;
+  const stat = (v,l,t)=>`<div class="stat" style="--t:${t}"><b>${v}</b><small>${l}</small></div>`;
+  $("#dbStats").innerHTML = stat(rows.length,"Jumlah laporan","var(--brand2)")
+    + stat(berisu,"Laporan ada isu","#b4474a")
+    + stat(susulan,"Perlu susulan PK HEM","var(--accent)")
+    + stat(guru,"Guru melapor","#2f7d5b");
+
+  // Status laporan hari ini mengikut jadual
+  const h=hariIni(), iso=isoHariIni();
+  if(!h){
+    $("#dbCover").innerHTML = `<div class="empty">Hari ini cuti hujung minggu.</div>`;
+  }else{
+    const hariIniRows = LAPORAN.filter(r=>r.tarikh===iso);
+    $("#dbCover").innerHTML = TUGAS.filter(t=>!kod || t.kod===kod).map(t=>{
+      const guruList = guruDi(h, t.kod, iso).map(x=>x.n);
+      const ada = hariIniRows.filter(r=>r.kod===t.kod);
+      const nama = guruList.length ? guruList.join(", ") : "Tiada guru dijadualkan";
+      return `<div class="cover" style="--c:${t.c}"><span class="dot"></span><div><b>${esc(t.nama)}</b><small class="hello" style="display:block;font-size:.74rem">${esc(nama)}</small></div>
+        <span class="st ${ada.length?'ok':'no'}">${ada.length?`${ada.length} laporan`:'Belum lapor'}</span></div>`;
+    }).join("");
+  }
+
+  // Ringkasan setiap kategori
+  $("#dbRingkas").innerHTML = !rows.length ? `<div class="empty">Tiada laporan dalam tempoh ini.</div>` : KATEGORI.map(c=>{
+    const kira = c.o.map(([lbl,tone])=>({lbl,tone,n:rows.filter(r=>r[c.k]===lbl).length}));
+    const jumlah = kira.reduce((a,x)=>a+x.n,0) || 1;
+    const baik = kira.find(x=>x.tone==="g");
+    return `<div class="cat"><div class="cat-h"><span>${c.t}</span><span class="hello" style="font-size:.76rem">${Math.round(baik.n/jumlah*100)}% ${esc(baik.lbl.toLowerCase())}</span></div>
+      <div class="bar" role="img" aria-label="${esc(c.t)}: ${kira.map(x=>`${x.lbl} ${x.n}`).join(", ")}">${kira.filter(x=>x.n).map(x=>`<span class="tone-${x.tone}" style="width:${x.n/jumlah*100}%"></span>`).join("")}</div>
+      <div class="legend">${kira.map(x=>`<span><i class="tone-${x.tone}"></i>${esc(x.lbl)} (${x.n})</span>`).join("")}</div></div>`;
+  }).join("");
+
+  // Senarai laporan
+  const HAD=50;
+  $("#dbList").innerHTML = !rows.length ? `<div class="empty">Tiada laporan dalam tempoh ini.</div>` : rows.slice(0,HAD).map(r=>{
+    const t=lokasiInfo(r.kod);
+    const tgl=new Date(r.tarikh+"T00:00").toLocaleDateString("ms-MY",{weekday:"short",day:"numeric",month:"short"});
+    const flags = isuLaporan(r).map(f=>`<span class="flag">${f}</span>`).join("") + (r.susulan==="Ya" ? `<span class="flag s">SUSULAN</span>` : "");
+    const dd = (l,v)=>v ? `<dt>${l}</dt><dd>${esc(v)}</dd>` : "";
+    return `<details class="rep" style="--c:${t.c}"><summary><div><b>${esc(t.nama)} · ${esc(tgl)}</b><small>${esc(r.guru)}</small></div><div class="flags">${flags}</div></summary>
+      <dl>${KATEGORI.map(c=>dd(c.t, r[c.k])).join("")}${dd("Masalah",r.masalah)}${dd("Tindakan",r.tindakan)}${dd("Susulan PK HEM",r.susulan)}${dd("Catatan",r.catatan)}
+      ${r.masa?dd("Dihantar", new Date(r.masa).toLocaleString("ms-MY")):""}</dl></details>`;
+  }).join("") + (rows.length>HAD ? `<p class="sync">Memaparkan ${HAD} daripada ${rows.length} laporan.</p>` : "");
+}
+$("#dbTempoh").addEventListener("change", renderDashboard);
+$("#dbLokasi").addEventListener("change", renderDashboard);
+$("#dbMuat").addEventListener("click", ()=>muatDashboard(true));
 
 // ---------- Muat data ----------
 function setSync(t){ $("#sync").textContent = t; }
